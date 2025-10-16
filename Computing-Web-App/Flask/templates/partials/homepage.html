@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Homepage</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+	<div class="page-container">
+		{% include 'partials/topbar.html' %}
+		<div class="container">
+			{% include 'partials/menubar.html' %}
+
+			<main class="home-content">
+				<div class="homepage-card">
+					<h1>Welcome {{ full_name }}!</h1>
+					<p>Here’s what’s happening in your study world today.</p>
+				</div>
+
+				<div class="homepage-card">
+					<h2>Quick Links</h2>
+					<ul>
+						<li><a href="{{ url_for('friends') }}">Go to Friends</a></li>
+						<li><a href="{{ url_for('settings') }}">Go to Settings</a></li>
+					</ul>
+				</div>
+
+				<div class="homepage-card">
+					<h2>Announcements</h2>
+					<p>No announcements yet. Stay tuned!</p>
+				</div>
+			</main>
+
+			{% include 'partials/rightsidebar.html' %}
+		</div>
+	</div>
+</body>
+</html>

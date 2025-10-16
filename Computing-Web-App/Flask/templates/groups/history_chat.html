@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>History Group Chat</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+	{% include 'partials/topbar.html' %}
+	<div class="page-layout">
+		{% include 'partials/menubar.html' %}
+
+		<main class="chat-main">
+			<div class="chat-header">History Group Chat</div>
+
+			<div class="chat-box" id="chat-box"></div>
+
+			<div class="chat-input">
+				<input type="text" id="chat-input" placeholder="Type your message...">
+				<button onclick="sendMessage()">Send</button>
+			</div>
+		</main>
+
+		{% include 'partials/rightsidebar.html' %}
+	</div>
+
+	<script>
+		function sendMessage() {
+			const input = document.getElementById('chat-input');
+			const box = document.getElementById('chat-box');
+			const msg = input.value.trim();
+
+			if (msg) {
+				const newMsg = document.createElement('div');
+				newMsg.classList.add('chat-message');
+				newMsg.textContent = msg;
+				box.appendChild(newMsg);
+				box.scrollTop = box.scrollHeight;
+				input.value = '';
+			}
+		}
+	</script>
+</body>
+</html>

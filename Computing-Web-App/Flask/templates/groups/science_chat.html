@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Science Group Chat</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+	<div class="page-container">
+		{% include 'partials/topbar.html' %}
+
+		<!-- Keep consistent grid layout -->
+		<div class="page-layout">
+			{% include 'partials/menubar.html' %}
+
+			<main class="chat-main">
+				<div class="chat-header">
+					<h2>Science Group Chat</h2>
+				</div>
+
+				<div class="chat-box" id="chat-box">
+					<!-- Messages will appear here -->
+				</div>
+
+				<div class="chat-input">
+					<input type="text" id="chat-input" placeholder="Type your message..." />
+					<button onclick="sendMessage()">Send</button>
+				</div>
+			</main>
+
+			{% include 'partials/rightsidebar.html' %}
+		</div>
+	</div>
+
+	<script>
+		function sendMessage() {
+			const input = document.getElementById('chat-input');
+			const chatBox = document.getElementById('chat-box');
+
+			if (input.value.trim() !== "") {
+				const msg = document.createElement('div');
+				msg.className = 'chat-message';
+				msg.textContent = input.value;
+				chatBox.appendChild(msg);
+				input.value = "";
+				chatBox.scrollTop = chatBox.scrollHeight;
+			}
+		}
+	</script>
+</body>
+</html>

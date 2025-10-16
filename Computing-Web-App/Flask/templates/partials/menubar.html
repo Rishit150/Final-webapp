@@ -1,0 +1,31 @@
+<aside class="sidebar-left">
+    <div class="menubar-logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Minopus Logo">
+    </div>
+    <ul class="group-list">
+        <li>
+	        <a href="{{ url_for('group_chat', group_name='maths') }}">
+		        <img src="{{ url_for('static', filename='icons/maths-icon.png') }}" class="group-icon-img" alt="Maths Logo">
+		        <span class="group-label">Maths</span>
+	        </a>
+        </li>
+        <li>
+	        <a href="{{ url_for('group_chat', group_name='english') }}">
+		        <img src="{{ url_for('static', filename='icons/english-icon.png') }}" class="group-icon-img" alt="English Logo">
+		        <span class="group-label">English</span>
+	        </a>
+        </li>
+        <li>
+	        <a href="{{ url_for('group_chat', group_name='science') }}">
+		        <img src="{{ url_for('static', filename='icons/science-icon.png') }}" class="group-icon-img" alt="Science Logo">
+		        <span class="group-label">Science</span>
+	        </a>
+        </li>
+        <li>
+	        <a href="{{ url_for('group_chat', group_name='history') }}">
+		        <img src="{{ url_for('static', filename='icons/history-icon.png') }}" class="group-icon-img" alt="History Logo">
+		        <span class="group-label">History</span>
+	        </a>
+        </li>
+    </ul>
+</aside>

@@ -1,0 +1,767 @@
+@import url("https://fonts.googleapis.com/css?family=Nunito:400,700&display=swap");
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body, ul, li, h1, h2, p {
+    margin: 0;
+    padding: 0;
+}
+
+/* Base */
+body {
+    font-family: "Nunito", sans-serif;
+    font-size: 1rem;
+    background-color: #f5f6fa; /* soft neutral background */
+    color: #2c2f33;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 50px); /* subtract topbar height */
+}
+
+/* Top bar */
+.topbar {
+    background-color: #2f3136;
+    color: white;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.topbar-tabs {
+    list-style: none;
+    display: flex;
+}
+.topbar-tabs li {
+    margin-right: 20px;
+}
+.topbar-tabs li a {
+    color: #b9bbbe;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 3px;
+}
+.topbar-tabs li a:hover {
+    background-color: #40444b;
+    color: white;
+}
+
+/* Left sidebar */
+.sidebar-left {
+    width: 200px;
+    background: linear-gradient(135deg, #ED7845, #F95CA4);
+    min-height: 80vh; /* makes sure it covers the whole viewport */
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.menubar-logo img {
+    width: 80px;     
+    height: auto;     /* keeps proportions */
+    display: block;
+    margin: 0 auto 20px; /* centers it and adds space below */
+}
+
+.sidebar-title {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+.sidebar-left .group-list {
+    list-style: none;
+}
+.sidebar-left .group-list li {
+    margin: 8px 0;
+}
+/* Make anchors and buttons identical (flex + vertical centre) */
+.group-link,
+.group-btn {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	padding: 8px;
+	margin-bottom: 6px;
+	border-radius: 6px;
+	box-sizing: border-box;
+	cursor: pointer;
+
+	/* Unified look */
+	background: none;
+	border: none;
+	text-decoration: none;
+	color: #b9bbbe;
+}
+
+.group-link:hover,
+.group-btn:hover {
+	background-color: #40444b;
+	color: #fff;
+}
+
+.group-link:hover .group-label,
+.group-btn:hover .group-label {
+	color: #fff;
+}
+
+/* Main content */
+.home-content {
+	flex: 1;
+	padding: 20px;
+	background: linear-gradient(45deg, #a18cd1, #d8a1f9) !important;
+	overflow-y: auto;
+}
+.home-content h1 {
+    font-size: 1.5em;
+    color: #2f3136;
+    margin-bottom: 10px;
+}
+.home-content .section {
+    margin-top: 20px;
+}
+.home-content .section h2 {
+    margin-bottom: 8px;
+    color: #2f3136;
+}
+.home-content .section ul {
+    list-style: none;
+}
+.home-content .section ul li {
+    margin: 6px 0;
+}
+.home-content button {
+    margin-left: 10px;
+    padding: 4px 8px;
+    border: none;
+    background-color: #7289da;
+    color: white;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.home-content button:hover {
+    background-color: #5b6eae;
+}
+
+/* Right sidebar */
+.sidebar-right {
+    width: 250px;
+    background: linear-gradient(135deg, #F95CA4, #ED7845);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* --- Sidebar Button Styling --- */
+.sidebar-left .group-list li a,
+.sidebar-left .group-list li button {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	background: none;
+	border: none;
+	color: #b9bbbe;
+	padding: 10px;
+	margin-bottom: 8px;
+	border-radius: 6px;
+	cursor: pointer;
+	text-align: left;
+	text-decoration: none; /* removes underline */
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-left .group-list li a:hover,
+.sidebar-left .group-list li button:hover {
+	background-color: #40444b;
+	color: #fff;
+}
+
+/* --- Sidebar icons + labels --- */
+.group-icon-img {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	margin-right: 10px;
+	object-fit: cover;
+}
+
+.group-label {
+	font-size: 18px;
+	color: #273DB4;
+	transition: color 0.2s;
+}
+
+.sidebar-left .group-list li a:hover .group-label,
+.sidebar-left .group-list li button:hover .group-label {
+	color: #fff;
+}
+
+
+/* ===================== */
+/* Sign In Page Styles   */
+/* ===================== */
+.signin-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh); /* full height*/
+    background: linear-gradient(135deg, #F95CA4, #ED7845);
+}
+
+.signin-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    width: 350px;
+    text-align: center;
+}
+
+.signin-logo {
+    width: 60px;
+    margin-bottom: 1rem;
+}
+
+.signin-card h2 {
+    margin-bottom: 1rem;
+    color: #273DB4;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+    color: #2c2f33;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.signin-btn {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    background: #273DB4;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.signin-btn:hover {
+    background: #1d2d85;
+}
+
+.alt-signin {
+    margin-top: 1.5rem;
+}
+
+.google-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.google-btn:hover {
+    background: #f0f0f0;
+}
+
+.google-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* keep text centered */
+    position: relative;      /* allow absolute positioning for logo */
+}
+
+.google-btn:hover {
+    background: #f0f0f0;
+}
+
+.google-logo {
+    width: 28px;   /* make it bigger */
+    height: 28px;
+    position: absolute;
+    left: 20px;    /* move slightly to the left inside button */
+}
+
+
+/* === Friends Page Styles === */
+
+.friends-page {
+	flex: 1;
+	padding: 20px;
+	background: linear-gradient(45deg, #a18cd1, #d8a1f9) !important;
+	overflow-y: auto;
+}
+
+.friends-search {
+	margin-bottom: 20px;
+	text-align: center;
+}
+
+.friends-search input {
+	width: 60%;
+	max-width: 400px;
+	padding: 8px 12px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+}
+
+.friends-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.friend-entry {
+	display: flex;
+	align-items: center;
+	padding: 10px;
+	background: rgba(0, 0, 0, 0.4) !important; /* translucent dark */
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+	color: #fff;
+}
+
+.friend-avatar {
+	width: 40px;
+	height: 40px;
+	background-color: #7289da; /* Discord-like blue */
+	color: white;
+	font-weight: bold;
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-right: 12px;
+}
+
+.friend-name {
+	font-size: 1.1rem;
+	color: #2c2f33;
+	flex: 1;
+}
+
+.friend-status {
+	font-size: 0.9rem;
+	color: #888;
+}
+
+.friend-entry.online .friend-status {
+	color: rgb(10, 232, 10) !important;
+}
+
+.friend-entry.offline .friend-status {
+	color: rgb(255, 39, 39) !important;
+}
+
+
+/* === Settings Page Styles === */
+
+.settings-page {
+	flex: 1;
+	padding: 20px;
+	background: linear-gradient(45deg, #a18cd1, #d8a1f9) !important;
+	overflow-y: auto;
+}
+
+.settings-page h1 {
+	font-size: 1.8rem;
+	color: #2c2f33;
+	margin-bottom: 20px;
+}
+
+.settings-section {
+	margin-bottom: 30px;
+}
+
+.settings-section h2 {
+	font-size: 1.2rem;
+	margin-bottom: 10px;
+	color: #273DB4;
+}
+
+.settings-card {
+	background: rgba(0, 0, 0, 0.4) !important; /* translucent dark */
+	color: #fff;
+	border-radius: 12px;
+	padding: 16px 20px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.settings-btn {
+	padding: 6px 14px;
+	background-color: #273DB4;
+	color: white;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 0.9rem;
+}
+
+.settings-btn:hover {
+	background-color: #1d2d85;
+}
+
+/* Logout button */
+.logout-card {
+	justify-content: space-between;
+}
+
+.logout-btn {
+	padding: 6px 14px;
+	background-color: #e74c3c; /* red */
+	color: white;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 0.9rem;
+	text-decoration: none;
+	transition: background 0.2s ease;
+}
+
+.logout-btn:hover {
+	background-color: #c0392b; /* darker red */
+}
+
+/* Site Wide Bacground Colour Change*/
+.home-content,
+.friends-page,
+.settings-page {
+	background: linear-gradient(45deg, #d6c8ff, #a18cd1);
+}
+
+/* ===================== */
+/* Friends & Settings UI */
+/* ===================== */
+
+/* Friends list cards */
+.friend-entry {
+	background: #444; /* lighter gray background */
+	color: #fff;
+	border-radius: 8px;
+	padding: 10px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* Friend names stay readable */
+.friend-name {
+	color: #fff;
+}
+
+/* Friend status (online/offline) */
+.friend-status {
+	color: #b9bbbe;
+}
+
+.friend-entry.online .friend-status {
+	color: #3ba55d;  /* green for online */
+}
+
+.friend-entry.offline .friend-status {
+	color: #747f8d;  /* gray for offline */
+}
+
+/* Settings cards */
+.settings-card {
+	background: #444; /* lighter gray */
+	color: #fff;
+	border-radius: 12px;
+	padding: 16px 20px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+/* Settings buttons */
+.settings-btn {
+	background-color: #7289da; /* Discord blurple */
+	color: white;
+	border: none;
+	border-radius: 8px;
+	padding: 6px 14px;
+	cursor: pointer;
+	font-size: 0.9rem;
+}
+
+.settings-btn:hover {
+	background-color: #5b6eae;
+}
+
+
+/* === Homepage Cards === */
+.homepage-card {
+	background: rgba(0, 0, 0, 0.4) !important; /* darker, matches chat look */
+	color: #fff;
+	border-radius: 8px;
+	padding: 20px;
+	margin-bottom: 20px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.homepage-card h1 {
+	font-size: 2rem;
+	margin-bottom: 10px;
+	color: #fff;
+}
+
+.homepage-card h2 {
+	font-size: 1.3rem;
+	margin-bottom: 10px;
+	color: white; /* accent colour */
+}
+
+.homepage-card ul {
+	list-style: none;
+	padding: 0;
+}
+
+.homepage-card ul li {
+	margin: 6px 0;
+}
+
+.homepage-card ul li a {
+	color: #7289da;
+	text-decoration: none;
+}
+
+.homepage-card ul li a:hover {
+	text-decoration: underline;
+}
+
+
+/* Chat Page Styles */
+.page-layout {
+	display: grid;
+	grid-template-columns: 200px 1fr 250px;
+	height: calc(100vh - 50px); /* fills viewport under topbar */
+}
+
+.chat-main {
+	display: flex;
+	flex-direction: column;
+	background: linear-gradient(45deg, #a18cd1, #d8a1f9);
+	padding: 1rem;
+	height: 100%;
+	overflow: hidden;
+}
+
+.chat-header {
+	background: rgba(0, 0, 0, 0.3);
+	padding: 0.75rem 1rem;
+	border-radius: 8px;
+	margin-bottom: 1rem;
+	color: white;
+	font-size: 1.6rem;
+	font-weight: bold;
+	text-align: center;
+}
+
+.chat-box {
+	flex: 1;
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: 8px;
+	padding: 1rem;
+	overflow-y: auto;
+	margin-bottom: 1rem;
+	color: white;
+}
+
+.chat-message {
+	background: rgba(255, 255, 255, 0.15);
+	padding: 0.5rem 0.75rem;
+	border-radius: 6px;
+	margin-bottom: 0.5rem;
+}
+
+.chat-input {
+	display: flex;
+	margin-top: auto; /* keeps it at bottom */
+}
+
+.chat-input input {
+	flex: 1;
+	padding: 0.5rem;
+	border: none;
+	border-radius: 6px 0 0 6px;
+	outline: none;
+}
+
+.chat-input button {
+	padding: 0.5rem 1rem;
+	border: none;
+	border-radius: 0 6px 6px 0;
+	background: #7289da;
+	color: white;
+	cursor: pointer;
+}
+
+.chat-input button:hover {
+	background: #5b6eae;
+}
+
+/* --- Chat Fixes and Styling Improvements --- */
+.chat-main {
+	display: flex;
+	flex-direction: column;
+	background: linear-gradient(45deg, #a18cd1, #d8a1f9);
+	padding: 1rem;
+	height: calc(100vh - 50px); /* prevent bottom whitespace */
+	overflow: hidden;
+}
+
+.chat-box {
+	flex: 1;
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: 8px;
+	padding: 1rem;
+	overflow-y: auto;
+	margin-bottom: 1rem;
+	color: white;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+/* Chat messages - left and right alignment */
+.chat-message {
+	display: flex;
+	width: 100%;
+}
+
+.chat-message.mine {
+	justify-content: flex-end;
+}
+
+.chat-message.theirs {
+	justify-content: flex-start;
+}
+
+.message-bubble {
+	max-width: 70%;
+	padding: 10px 14px;
+	border-radius: 12px;
+	font-size: 1.1rem; /* slightly larger text */
+	word-wrap: break-word;
+}
+
+.chat-message.mine .message-bubble {
+	background: #5865f2; /* Discord blue */
+	color: white;
+	border-top-right-radius: 0;
+	text-align: right;
+}
+
+.chat-message.theirs .message-bubble {
+	background: #40444b; /* dark gray */
+	color: #fff;
+	border-top-left-radius: 0;
+	text-align: left;
+}
+
+/* Input area */
+.chat-input {
+	display: flex;
+	margin-top: auto;
+}
+
+.chat-input input {
+	flex: 1;
+	padding: 0.5rem;
+	border: none;
+	border-radius: 6px 0 0 6px;
+	outline: none;
+	font-size: 1rem;
+}
+
+.chat-input button {
+	padding: 0.5rem 1rem;
+	border: none;
+	border-radius: 0 6px 6px 0;
+	background: #7289da;
+	color: white;
+	cursor: pointer;
+	font-size: 1rem;
+}
+
+.chat-input button:hover {
+	background: #5b6eae;
+}
+
+.friend-entry form {
+	margin-left: auto;
+}
+
+.friend-entry button.settings-btn {
+	padding: 6px 10px;
+	font-size: 0.85rem;
+}
+
+/* Friends page styling */
+.friends-list {
+    list-style: none;
+    padding: 0;
+}
+
+.friend-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f0f0f0; /* light gray container */
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.friend-entry.online .friend-status {
+    color: green;
+    font-weight: bold;
+}
+
+.friend-entry.offline .friend-status {
+    color: gray;
+    font-weight: bold;
+}
+
+.friend-name {
+    font-weight: bold;
+}

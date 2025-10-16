@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>{{ group_name }} Group Chat</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+	<div class="page-container">
+		{% include 'partials/topbar.html' %}
+		<div class="page-layout">
+			{% include 'partials/menubar.html' %}
+			
+			<main class="chat-main">
+				<div class="chat-header">
+					{{ group_name }} Group Chat
+				</div>
+
+				<div class="chat-box">
+					{% for msg in messages %}
+						{% if msg['username'] == session['username'] %}
+							<div class="chat-message mine">
+								<div class="message-bubble">
+									<strong>{{ msg['username'] }}</strong><br>
+									{{ msg['message'] }}
+								</div>
+							</div>
+						{% else %}
+							<div class="chat-message theirs">
+								<div class="message-bubble">
+									<strong>{{ msg['username'] }}</strong><br>
+									{{ msg['message'] }}
+								</div>
+							</div>
+						{% endif %}
+					{% endfor %}
+				</div>
+
+				<form class="chat-input" method="POST">
+					<input type="text" name="message" placeholder="Type your message..." required>
+					<button type="submit">Send</button>
+				</form>
+			</main>
+
+			{% include 'partials/rightsidebar.html' %}
+		</div>
+	</div>
+</body>
+</html>

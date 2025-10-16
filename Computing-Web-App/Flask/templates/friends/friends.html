@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Friends</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Topbar partial -->
+    {% include 'partials/topbar.html' %}
+
+    <div class="container">
+        <!-- Left sidebar partial -->
+        {% include 'partials/menubar.html' %}
+
+        <!-- Main content -->
+        <main class="home-content">
+            <h1>Friends</h1>
+
+            <ul class="friends-list">
+                {% for friend in friends_list %}
+                <li class="friend-entry {{ friend.status|lower }}">
+                    <span class="friend-name">{{ friend.name }}</span>
+                    <span class="friend-status">{{ friend.status }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </main>
+
+        <!-- Right sidebar partial -->
+        {% include 'partials/rightsidebar.html' %}
+    </div>
+</body>
+</html>
